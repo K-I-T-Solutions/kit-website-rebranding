@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IT Support Koblenz, Event-Technik &amp; Custom Software | K.I.T. Solutions</title>
-  <meta name="description" content="K.I.T. Solutions aus Koblenz bietet IT Support, Event-Technik und Custom Software fuer Unternehmen. Persoenlich, direkt und ohne Callcenter." />
+  <meta name="description" content="K.I.T. Solutions aus Koblenz bietet IT Support, Event-Technik und Custom Software f&uuml;r Unternehmen. Pers&ouml;nlich, direkt und ohne Callcenter." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="K.I.T. Solutions" />
   <meta name="theme-color" content="#0F1629" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="K.I.T. Solutions" />
   <meta property="og:title" content="IT Support Koblenz, Event-Technik &amp; Custom Software | K.I.T. Solutions" />
-  <meta property="og:description" content="IT Support in Koblenz, Event-Technik fuer Live-Formate und individuelle Softwareloesungen fuer Unternehmen." />
+  <meta property="og:description" content="IT Support in Koblenz, Event-Technik f&uuml;r Live-Formate und individuelle Softwarel&ouml;sungen f&uuml;r Unternehmen." />
   <meta property="og:url" content="https://kit-it-koblenz.de/" />
   <meta property="og:image" content="https://kit-it-koblenz.de/og-kit-solutions.png" />
   <meta property="og:image:alt" content="K.I.T. Solutions — IT Support, Event-Technik und Custom Software aus Koblenz" />
@@ -36,7 +36,7 @@
       "url": "https://kit-it-koblenz.de/",
       "logo": "https://kit-it-koblenz.de/logo.png",
       "image": "https://kit-it-koblenz.de/og-kit-solutions.png",
-      "description": "K.I.T. Solutions ist ein IT-Unternehmen aus Koblenz fuer IT Support, Event-Technologie und Custom Software Development.",
+      "description": "K.I.T. Solutions ist ein IT-Unternehmen aus Koblenz für IT Support, Event-Technologie und Custom Software Development.",
       "serviceType": [
         "IT Support",
         "Event-Technologie",
@@ -73,15 +73,15 @@
           "name": "Bietet K.I.T. Solutions IT Support in Koblenz an?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. K.I.T. Solutions unterstuetzt Unternehmen in Koblenz und Umgebung bei IT Support, Infrastruktur, Netzwerken, Servern und laufendem Betrieb."
+            "text": "Ja. K.I.T. Solutions unterstützt Unternehmen in Koblenz und Umgebung bei IT Support, Infrastruktur, Netzwerken, Servern und laufendem Betrieb."
           }
         },
         {
           "@type": "Question",
-          "name": "Unterstuetzt K.I.T. Solutions auch Event-Technik und Livestreams?",
+          "name": "Unterstützt K.I.T. Solutions auch Event-Technik und Livestreams?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Das Leistungsspektrum umfasst Event-Technik, Hybrid-Events, Live-Streaming, technische Planung und Vor-Ort-Unterstuetzung."
+            "text": "Ja. Das Leistungsspektrum umfasst Event-Technik, Hybrid-Events, Live-Streaming, technische Planung und Vor-Ort-Unterstützung."
           }
         },
         {
@@ -89,7 +89,7 @@
           "name": "Entwickelt K.I.T. Solutions auch individuelle Software?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. K.I.T. Solutions entwickelt individuelle Software, Automatisierungen, APIs und Erweiterungen fuer bestehende Workflows und Plattformen."
+            "text": "Ja. K.I.T. Solutions entwickelt individuelle Software, Automatisierungen, APIs und Erweiterungen für bestehende Workflows und Plattformen."
           }
         }
       ]
@@ -437,7 +437,8 @@
       background: var(--navy2);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2rem;
+      padding: 0;
+      overflow: hidden;
       transition: border-color .25s, transform .2s;
     }
 
@@ -451,6 +452,37 @@
     .leistung-card.orange:hover { border-color: var(--orange); border-top-color: var(--orange); }
     .leistung-card.cyan  { border-top: 3px solid var(--cyan); }
     .leistung-card.cyan:hover  { border-color: var(--cyan); border-top-color: var(--cyan); }
+
+    .leistung-media {
+      position: relative;
+      height: 140px;
+      overflow: hidden;
+    }
+
+    .leistung-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05) brightness(.7);
+      transition: transform .4s ease;
+    }
+
+    .leistung-card:hover .leistung-media img,
+    .workmate-visual:hover .leistung-media img {
+      transform: scale(1.05);
+    }
+
+    .leistung-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(19,25,41,0) 45%, var(--navy2) 100%);
+    }
+
+    .leistung-body {
+      padding: 1.75rem 2rem 2rem;
+    }
 
     .leistung-icon {
       width: 44px; height: 44px;
@@ -473,7 +505,7 @@
       margin-bottom: .5rem;
     }
 
-    .leistung-card > p {
+    .leistung-body > p {
       font-size: .88rem;
       color: var(--muted);
       line-height: 1.6;
@@ -500,6 +532,59 @@
       color: var(--muted);
       flex-shrink: 0;
       margin-top: .05em;
+    }
+
+    /* ── PAPIERLOSES BÜRO ── */
+    #papierlos { background: var(--navy2); }
+
+    .papierlos-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .papierlos-text p {
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .papierlos-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .papierlos-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .papierlos-step-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,107,53,.15);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .papierlos-step strong {
+      display: block;
+      font-size: .95rem;
+      color: #f0f4ff;
+      margin-bottom: .15rem;
+    }
+
+    .papierlos-step span {
+      font-size: .82rem;
+      color: var(--muted);
     }
 
     /* ── WORKMATEOS ── */
@@ -534,6 +619,15 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 2rem;
+      overflow: hidden;
+    }
+
+    .workmate-visual .leistung-media {
+      margin: -2rem -2rem 1.5rem;
+    }
+
+    .workmate-visual .leistung-media::after {
+      background: linear-gradient(180deg, rgba(26,34,54,0) 45%, var(--navy3) 100%);
     }
 
     .wm-badge {
@@ -822,6 +916,7 @@
       .hero-inner,
       .ueber-grid,
       .workmate-inner,
+      .papierlos-inner,
       .joshua-inner { grid-template-columns: 1fr; gap: 2.5rem; }
 
       .hero-visual { display: none; }
@@ -853,6 +948,7 @@
     <ul class="nav-links">
       <li><a href="#ueber">Über uns</a></li>
       <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#papierlos">Papierloses Büro</a></li>
       <li><a href="#warum">Warum K.I.T.</a></li>
       <li><a href="#joshua">Team</a></li>
       <li><a href="/links.html">Links</a></li>
@@ -921,7 +1017,7 @@
             <div class="stat-label">Direkter Ansprech&shy;partner</div>
           </div>
           <div class="stat-card">
-            <div class="stat-number" style="color:var(--cyan)">24h</div>
+            <div class="stat-number" style="color:var(--cyan)">Kurz</div>
             <div class="stat-label">Reaktionszeit</div>
           </div>
         </div>
@@ -935,49 +1031,103 @@
       <div class="leistungen-intro fade-up">
         <div class="section-label">Was wir tun</div>
         <h2 class="section-title">Was wir f&uuml;r Sie tun.</h2>
-          <p>K.I.T. Solutions vereint IT Support in Koblenz, Event-Technologie und Custom Software unter einem Dach &mdash; damit Sie immer den richtigen Partner an Ihrer Seite haben, egal was die Situation verlangt.</p>
+          <p>K.I.T. Solutions vereint IT Support in Koblenz, Event-Technologie und Custom Software unter einem Dach &mdash; vom mittelst&auml;ndischen Unternehmen bis zum Kreativstudio, vom Verein bis zum Fotostudio. Damit Sie immer den richtigen Partner an Ihrer Seite haben, egal was die Situation verlangt.</p>
       </div>
       <div class="leistungen-grid">
 
         <div class="leistung-card blue fade-up">
-          <div class="leistung-icon blue">&#128187;</div>
-          <h3>Business IT</h3>
-          <p>Ihre IT soll laufen &mdash; nicht nerven. Proaktiv, zuverl&auml;ssig, ohne Fachcinesisch.</p>
-          <ul class="leistung-list">
-            <li>IT-Support &amp; Helpdesk &mdash; schnell, direkt, auf den Punkt</li>
-            <li>Infrastruktur &amp; Netzwerk &mdash; stabil, sicher, skalierbar</li>
-            <li>Server &amp; Cloud &mdash; selbst gehostet oder hybrid</li>
-            <li>Monitoring &amp; Wartung &mdash; Probleme erkennen, bevor sie entstehen</li>
-            <li>WorkmateOS-Integration &mdash; Ihre Gesch&auml;ftsprozesse digital abgebildet</li>
-          </ul>
+          <div class="leistung-media"><img src="/leistung-businessit.webp" alt="Business-IT-Arbeitsplatz mit Laptop, Tablet und Notizbuch" loading="lazy" width="960" height="320" /></div>
+          <div class="leistung-body">
+            <div class="leistung-icon blue">&#128187;</div>
+            <h3>Business IT</h3>
+            <p>Ihre IT soll laufen &mdash; nicht nerven. Proaktiv, zuverl&auml;ssig, ohne Fachchinesisch.</p>
+            <ul class="leistung-list">
+              <li>IT-Support &amp; Helpdesk &mdash; schnell, direkt, auf den Punkt</li>
+              <li>Infrastruktur &amp; Netzwerk &mdash; stabil, sicher, skalierbar</li>
+              <li>Server &amp; Cloud &mdash; selbst gehostet oder hybrid</li>
+              <li>Monitoring &amp; Wartung &mdash; Probleme erkennen, bevor sie entstehen</li>
+              <li>WorkmateOS-Integration &mdash; Ihre Gesch&auml;ftsprozesse digital abgebildet</li>
+            </ul>
+          </div>
         </div>
 
         <div class="leistung-card orange fade-up" style="transition-delay:.1s">
-          <div class="leistung-icon orange">&#127909;</div>
-          <h3>Live &amp; Event Technology</h3>
-          <p>Technik, die im richtigen Moment funktioniert &mdash; keine zweite Chance.</p>
-          <ul class="leistung-list">
-            <li>Live Streaming &amp; Broadcasting &mdash; professionell f&uuml;r jede Gr&ouml;&szlig;e</li>
-            <li>Hybrid Events &mdash; in Person und online, nahtlos verbunden</li>
-            <li>Technische Planung &amp; Koordination &mdash; von der Konzeption bis Go-Live</li>
-            <li>Vor-Ort-Technik &mdash; Netzwerk, Audio, Video aus einer Hand</li>
-            <li>Schnelle Reaktion &mdash; auch kurzfristig f&uuml;r Sie da</li>
-          </ul>
+          <div class="leistung-media"><img src="/leistung-liveevent.webp" alt="Event-Technik-Equipment mit Mischpult, Mikrofon und Laptop" loading="lazy" width="960" height="320" /></div>
+          <div class="leistung-body">
+            <div class="leistung-icon orange">&#127909;</div>
+            <h3>Live &amp; Event Technology</h3>
+            <p>Technik, die im richtigen Moment funktioniert &mdash; keine zweite Chance.</p>
+            <ul class="leistung-list">
+              <li>Live Streaming &amp; Broadcasting &mdash; professionell f&uuml;r jede Gr&ouml;&szlig;e</li>
+              <li>Hybrid Events &mdash; in Person und online, nahtlos verbunden</li>
+              <li>Technische Planung &amp; Koordination &mdash; von der Konzeption bis Go-Live</li>
+              <li>Vor-Ort-Technik &mdash; Netzwerk, Audio, Video aus einer Hand</li>
+              <li>Schnelle Reaktion &mdash; auch kurzfristig f&uuml;r Sie da</li>
+            </ul>
+          </div>
         </div>
 
         <div class="leistung-card cyan fade-up" style="transition-delay:.2s">
-          <div class="leistung-icon cyan">&#9881;</div>
-          <h3>Custom Software Development</h3>
-          <p>Standard-Software passt selten perfekt. Wir entwickeln, was genau zu Ihrem Workflow passt.</p>
-          <ul class="leistung-list">
-            <li>Automatisierung &mdash; manuelle Prozesse abschaffen, Zeit gewinnen</li>
-            <li>Individuelle Tools &amp; Widgets &mdash; genau das, was Sie brauchen</li>
-            <li>WorkmateOS-Erweiterungen &mdash; Ihre Plattform, Ihre Regeln</li>
-            <li>API-Integrationen &mdash; Ihre Systeme sprechen miteinander</li>
-            <li>Open-Source-L&ouml;sungen &mdash; Transparenz als Prinzip</li>
-          </ul>
+          <div class="leistung-media"><img src="/leistung-custom.webp" alt="Softwareentwicklung mit Code-Editor und Dashboard auf mehreren Ger&auml;ten" loading="lazy" width="960" height="320" /></div>
+          <div class="leistung-body">
+            <div class="leistung-icon cyan">&#9881;</div>
+            <h3>Custom Software Development</h3>
+            <p>Standard-Software passt selten perfekt. Wir entwickeln, was genau zu Ihrem Workflow passt.</p>
+            <ul class="leistung-list">
+              <li>Automatisierung &mdash; manuelle Prozesse abschaffen, Zeit gewinnen</li>
+              <li>Individuelle Tools &amp; Widgets &mdash; genau das, was Sie brauchen</li>
+              <li>WorkmateOS-Erweiterungen &mdash; Ihre Plattform, Ihre Regeln</li>
+              <li>API-Integrationen &mdash; Ihre Systeme sprechen miteinander</li>
+              <li>Open-Source-L&ouml;sungen &mdash; Transparenz als Prinzip</li>
+            </ul>
+          </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPIERLOSES BÜRO -->
+  <section id="papierlos">
+    <div class="container">
+      <div class="papierlos-inner">
+        <div class="papierlos-text fade-up">
+          <div class="section-label">Unser Einstiegsangebot</div>
+          <h2 class="section-title">Das papierlose <span>B&uuml;ro.</span></h2>
+          <p>Kennen Sie das? Der Posteingang l&auml;uft &uuml;ber, Aktenordner haben &uuml;ber die Jahre ein Eigenleben entwickelt, und die eine wichtige Rechnung von letztem Monat ist irgendwo zwischen Schreibtisch und Schrank verschwunden. Genau da setzen wir an.</p>
+          <p>Wir holen Sie raus aus dem Papier- und Zettelchaos &mdash; rein in ein digitales, durchsuchbares System auf Open-Source-Basis. Keine Umgew&ouml;hnung, keine Cloud-Zw&auml;nge: Erfassen ist so einfach wie ein Foto, und die Technik dahinter verschwindet im Hintergrund.</p>
+          <ul class="leistung-list">
+            <li>DSGVO-konform &mdash; Ihre Daten bleiben bei Ihnen, nicht in einer US-Cloud</li>
+            <li>Erfassung so einfach wie ein Foto &mdash; kein Scanner-Marathon n&ouml;tig</li>
+            <li>Open-Source-Basis &mdash; Transparenz statt Blackbox</li>
+            <li>L&auml;uft im Hintergrund &mdash; Sie arbeiten einfach weiter wie gewohnt</li>
+          </ul>
+        </div>
+        <div class="workmate-visual fade-up" style="transition-delay:.15s">
+          <div class="leistung-media"><img src="/leistung-papierlos.webp" alt="Digitalisierter Arbeitsplatz mit Dokumentenverwaltung auf Tablet und Laptop" loading="lazy" width="960" height="320" /></div>
+          <div class="wm-badge">In 4 Schritten</div>
+          <div class="wm-title">So funktioniert&rsquo;s</div>
+          <div class="wm-sub">Vom Aktenordner zum durchsuchbaren Archiv</div>
+          <div class="papierlos-steps">
+            <div class="papierlos-step">
+              <div class="papierlos-step-num">1</div>
+              <div><strong>Scannen</strong><span>Foto reicht &mdash; per Handy oder Scanner, ohne neue Technik</span></div>
+            </div>
+            <div class="papierlos-step">
+              <div class="papierlos-step-num">2</div>
+              <div><strong>Digitalisieren</strong><span>Texterkennung macht jedes Dokument durchsuchbar</span></div>
+            </div>
+            <div class="papierlos-step">
+              <div class="papierlos-step-num">3</div>
+              <div><strong>Organisieren</strong><span>Automatisch einsortiert &mdash; kein Zettelchaos mehr</span></div>
+            </div>
+            <div class="papierlos-step">
+              <div class="papierlos-step-num">4</div>
+              <div><strong>Zugreifen</strong><span>Jederzeit griffbereit, auf jedem Ger&auml;t</span></div>
+            </div>
+          </div>
+          <a class="btn-primary" href="#kontakt" style="margin-top:1.5rem; display:inline-block;">Papierloses B&uuml;ro anfragen</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1087,6 +1237,7 @@
             <span class="tag">Business IT</span>
             <span class="tag">Event-Tech</span>
             <span class="tag">Open Source</span>
+            <span class="tag">Kreativ- &amp; Musikszene</span>
           </div>
         </div>
         <div class="joshua-text fade-up" style="transition-delay:.15s">
@@ -1094,6 +1245,7 @@
           <h2 class="section-title">Ich bin <span>Joshua.</span></h2>
           <p>Fachinformatiker, Gr&uuml;nder und Ihr direkter Ansprechpartner. K.I.T. Solutions ist nicht einfach ein Unternehmen. Es ist meine Antwort auf eine Arbeitswelt, in der Technik oft wichtiger genommen wird als die Menschen, die sie nutzen.</p>
           <p>Seit &uuml;ber einem Jahrzehnt arbeite ich in der IT &mdash; von MES-Systemen bei Siemens &uuml;ber Infrastruktur-Projekte bis hin zu Event-Technik und eigener Software-Entwicklung. Koblenz ist meine Stadt, und K.I.T. Solutions ist mein Beitrag zu IT Support, Event-Technik und Software, die Unternehmen hier wirklich weiterbringen.</p>
+          <p>Privat bin ich tief in der Koblenzer Kreativ- und Musikszene unterwegs &mdash; deshalb wei&szlig; ich auch, was kleine L&auml;den, Kreative, Fotograf:innen, Studios und Vereine wirklich brauchen: ehrliche L&ouml;sungen statt Konzern-Bla-Bla. Genauso gerne arbeite ich aber auch mit etablierten Unternehmen &mdash; der Anspruch bleibt derselbe.</p>
           <div class="joshua-quote">
             &bdquo;Leistung ja &mdash; aber nicht um jeden Preis. Mensch vor Technik.&ldquo;
           </div>
