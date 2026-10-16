@@ -31,6 +31,7 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --orange: #FF6B35; --cyan: #06B6D4; --navy: #0F1629; }
@@ -46,8 +47,38 @@
     a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
     hr { border: none; border-top: 1px solid #1e2a44; margin: 2rem 0; }
-    footer { position: fixed; bottom: 1.5rem; left: 0; right: 0; text-align: center; font-size: .78rem; color: #445; }
+    footer { text-align: center; font-size: .78rem; color: #445; padding: 0 2rem 2rem; }
     footer a { color: var(--cyan); }
+
+    .form { display: grid; gap: 1.1rem; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    @media (max-width: 560px) {
+      .grid2 { grid-template-columns: 1fr; }
+      .page { padding-left: 1rem; padding-right: 1rem; }
+      .page .card { padding: 1.4rem .8rem; }
+    }
+    .field { display: grid; gap: .4rem; min-width: 0; }
+    .field label { font-size: .78rem; color: #8899aa; text-transform: uppercase; letter-spacing: .07em; }
+    .field label small { text-transform: none; letter-spacing: 0; color: #556; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--navy); color: #eee; border: 1px solid #1e2a44; border-radius: 8px;
+      padding: .7rem .85rem; font: inherit; font-size: .95rem; transition: border-color .15s;
+    }
+    .field textarea { min-height: 150px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--orange); }
+    .check { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; line-height: 1.6; color: #aab; }
+    .check input { margin-top: .3rem; accent-color: var(--orange); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .btn {
+      justify-self: start; background: var(--orange); color: #fff; border: none; border-radius: 8px;
+      padding: .8rem 1.6rem; font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; transition: opacity .15s;
+    }
+    .btn:hover { opacity: .9; }
+    .btn:disabled { opacity: .5; cursor: wait; }
+    .status { font-size: .9rem; line-height: 1.6; border-radius: 8px; padding: .8rem 1rem; }
+    .status[hidden] { display: none; }
+    .status.ok { background: rgba(6,182,212,.1); border: 1px solid rgba(6,182,212,.4); color: #bfeef6; }
+    .status.err { background: rgba(255,107,53,.1); border: 1px solid rgba(255,107,53,.45); color: #ffd2c2; }
 
     .card { background: #131929; border: 1px solid #1e2a44; border-radius: 12px; padding: 1.8rem 2rem; margin-top: 1.5rem; }
     .row { display: flex; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid #1e2a44; }
@@ -61,13 +92,124 @@
     <a class="back" href="/">&larr; Zur&uuml;ck</a>
     <img class="logo-small" src="/logo.svg" alt="K.I.T. Solutions" />
     <h1>Kontakt <span>.</span></h1>
-    <p>Du erreichst uns am schnellsten per E-Mail. F&uuml;r IT Support in Koblenz, Event-Technik und Software-Anfragen melden wir uns in der Regel schnell und zuverl&auml;ssig zur&uuml;ck.</p>
+    <p>Schreib uns &uuml;ber das Formular oder direkt per E-Mail. F&uuml;r IT Support in Koblenz, Event-Technik und Software-Anfragen melden wir uns in der Regel schnell und zuverl&auml;ssig zur&uuml;ck.</p>
     <div class="card">
       <div class="row"><span class="lbl">Name</span><span class="val">Joshua Phu Kuhrau</span></div>
       <div class="row"><span class="lbl">Firma</span><span class="val">K.I.T. Solutions</span></div>
       <div class="row"><span class="lbl">Standort</span><span class="val">Koblenz, Deutschland</span></div>
       <div class="row"><span class="lbl">E-Mail</span><span class="val"><a href="mailto:joshua@kit-it-koblenz.de">joshua@kit-it-koblenz.de</a></span></div>
     </div>
+
+    <h2>Anfrage senden</h2>
+    <div class="card">
+      <form id="contact-form" class="form" novalidate>
+        <div class="grid2">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+          </div>
+          <div class="field">
+            <label for="cf-email">E-Mail</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="cf-company">Firma <small>(optional)</small></label>
+            <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="150" />
+          </div>
+          <div class="field">
+            <label for="cf-topic">Anliegen</label>
+            <select id="cf-topic" name="topic" required>
+              <option value="">Bitte w&auml;hlen&hellip;</option>
+              <option>Business IT / IT-Support</option>
+              <option>Live &amp; Event Technology</option>
+              <option>Custom Software Development</option>
+              <option>Papierloses B&uuml;ro</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-message">Nachricht</label>
+          <textarea id="cf-message" name="message" maxlength="5000" required></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="cf-website">Website</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="check">
+          <input id="cf-privacy" name="privacy" type="checkbox" required />
+          <span>Ich habe die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerkl&auml;rung</a> zur Kenntnis genommen.</span>
+        </label>
+        <button class="btn" type="submit">Anfrage senden</button>
+        <div id="cf-status" class="status" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
   </div>
-  <footer>&copy; 2026 K.I.T. Solutions &mdash; <a href="/impressum.html">Impressum</a> &middot; <a href="/kontakt.html">Kontakt</a> &middot; <a href="/links.html">Links</a></footer>
+  <footer>&copy; 2026 K.I.T. Solutions &mdash; <a href="/impressum.html">Impressum</a> &middot; <a href="/datenschutz.html">Datenschutz</a> &middot; <a href="/kontakt.html">Kontakt</a> &middot; <a href="/links.html">Links</a></footer>
+  <script>
+    (function () {
+      var ENDPOINT = 'https://n8n-webhook.kit-it-koblenz.de/webhook/kontakt';
+      var MAILTO = '<a href="mailto:joshua@kit-it-koblenz.de">joshua@kit-it-koblenz.de</a>';
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('cf-status');
+      var button = form.querySelector('button[type="submit"]');
+      var loadedAt = Date.now();
+
+      function show(kind, html) {
+        status.className = 'status ' + kind;
+        status.innerHTML = html;
+        status.hidden = false;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = new FormData(form);
+        var payload = {
+          name: (data.get('name') || '').trim(),
+          email: (data.get('email') || '').trim(),
+          company: (data.get('company') || '').trim(),
+          topic: data.get('topic') || '',
+          message: (data.get('message') || '').trim(),
+          privacy: document.getElementById('cf-privacy').checked,
+          website: data.get('website') || '',
+          elapsedMs: Date.now() - loadedAt
+        };
+
+        if (!payload.name || !payload.topic || !payload.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+          return show('err', 'Bitte f&uuml;lle Name, eine g&uuml;ltige E-Mail-Adresse, Anliegen und Nachricht aus.');
+        }
+        if (!payload.privacy) {
+          return show('err', 'Bitte best&auml;tige die Datenschutzerkl&auml;rung.');
+        }
+
+        button.disabled = true;
+        button.textContent = 'Wird gesendet\u2026';
+        status.hidden = true;
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              if (!res.ok || !body.ok) throw new Error(body.error || ('HTTP ' + res.status));
+            });
+          })
+          .then(function () {
+            form.reset();
+            show('ok', 'Danke f&uuml;r deine Anfrage! Wir melden uns schnellstm&ouml;glich. Eine Best&auml;tigung ist an deine E-Mail-Adresse unterwegs.');
+          })
+          .catch(function () {
+            show('err', 'Das hat leider nicht geklappt. Bitte versuche es sp&auml;ter erneut oder schreib uns direkt an ' + MAILTO + '.');
+          })
+          .finally(function () {
+            button.disabled = false;
+            button.textContent = 'Anfrage senden';
+          });
+      });
+    })();
+  </script>
 </body></html>

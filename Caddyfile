@@ -7,7 +7,7 @@ kit-it-koblenz.de, www.kit-it-koblenz.de {
     redir /kontakt /kontakt.html 301
     redir /impressum /impressum.html 301
     redir /links /links.html 301
-    redir /datenschutz / 301
+    redir /datenschutz /datenschutz.html 301
 
     reverse_proxy web:80
 
